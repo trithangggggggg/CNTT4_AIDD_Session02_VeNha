@@ -4,9 +4,9 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
-| 1 | Phần A | Chưa có (sai lệch quy trình: triển khai trước khi `git init`) | Agent (thủ công theo từng lệnh) | `src/filters.js` | 14 tests, 7 pass, 7 fail (3/3 test phần A pass) | Giữ | Hoàn thiện `filterByStatus` đúng quy tắc `done === true`, bất biến dữ liệu, pass 3/3 test phần A và kiểm thử biên. Lưu ý: không tìm thấy bản starter gốc nên khởi tạo Git từ trạng thái sau Phần A, không tạo commit khởi đầu giả. |
-| 2 | Phần B | 49e9ea8 | Agent (tự động thực thi) | `src/report.js` | 14 tests, 9 pass, 5 fail (2/2 test phần B pass) | Giữ | Hoàn thiện `countOverdueByAssignee` dùng ngày địa phương từ `now`, xử lý `done === true`, chuẩn hóa `assignee` (`Chưa giao`), kiểm tra `now` hợp lệ, pass 2/2 test phần B và kiểm thử biên & múi giờ. |
-| 3 | Phần C | 28db289 | Agent (tự động thực thi) | `src/tasks.js` | 14 tests, 12 pass, 2 fail (3/3 test phần C pass) | Giữ | Hoàn thiện `renameTask` kiểm tra chuỗi/rỗng/tối đa 60 ký tự/tồn tại `id`, giữ nguyên các trường khác và bất biến dữ liệu, pass 3/3 test phần C và kiểm thử biên. |
+| 1 | A | Chưa có (khởi tạo Git sau khi làm Phần A) | Manual | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Hoàn thiện `filterByStatus` đúng quy tắc `done === true`, bất biến dữ liệu, pass 3/3 test phần A và kiểm thử biên. Sai lệch quy trình: triển khai trước khi `git init` và không tìm thấy starter gốc nên không có commit khởi đầu trước Phần A. |
+| 2 | B | 49e9ea8 | Auto | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Hoàn thiện `countOverdueByAssignee` dùng ngày địa phương từ `now`, xử lý `done === true`, chuẩn hóa `assignee` (`Chưa giao`), kiểm tra `now` hợp lệ, pass 2/2 test phần B và kiểm thử 3 múi giờ. |
+| 3 | C | 28db289 | Auto | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Hoàn thiện `renameTask` kiểm tra chuỗi/rỗng/tối đa 60 ký tự/tồn tại `id`, giữ nguyên các trường khác và bất biến dữ liệu, pass 3/3 test phần C và kiểm thử biên. |
 
 ## Yêu cầu đã gửi
 
@@ -182,6 +182,30 @@ Không hỏi lại quyền thực hiện những thao tác trên.
 Hãy thực thi trực tiếp các công việc trên, không chỉ đưa ra kế hoạch hoặc danh sách lệnh.
 ```
 
+
+### Lượt 3
+
+```text
+Tôi đồng ý quyết định Giữ phần B.
+
+Hãy thực hiện trực tiếp các công việc sau:
+
+1. Kiểm tra git diff lần cuối, xác nhận chỉ thay đổi src/report.js và không chỉnh sửa src/filters.js.
+2. Cập nhật nhat_ky.md bằng kết quả kiểm thử và bằng chứng thực tế.
+3. Cột Chế độ phải ghi đúng chế độ duyệt Agent đã sử dụng, không ghi AI-2 thay thế.
+4. Kiểm tra số lượt giao việc thực tế và chép nguyên văn yêu cầu đã gửi.
+5. Tạo commit với tiêu đề:
+
+`Phần B: Thống kê công việc quá hạn theo người phụ trách`
+
+6. Kiểm tra git status, git log và npm test sau khi commit.
+7. Nếu phần B đã hoàn tất và working tree sạch, tiếp tục thực hiện phần C theo prompt phần C tôi đã cung cấp trước đó.
+8. Chạy kiểm thử, kiểm tra diff và báo cáo kết quả phần C để tôi duyệt.
+
+Bạn được phép tự chạy toàn bộ lệnh Terminal cần thiết, không cần hỏi lại quyền.
+
+Không sửa test, không triển khai phần D, không tạo bằng chứng giả và chưa push GitHub.
+```
 
 ### Lượt 3
 
