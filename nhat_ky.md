@@ -17,126 +17,57 @@ Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một m
 ### Lượt 1
 
 ```text
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/trithangggggggg/CNTT4_AIDD_Session02_VeNha.git
-git push -u origin main
+Hãy hoàn thiện hàm filterByStatus(tasks, status) trong file src/filters.js.
 
+Yêu cầu:
+- all: lấy tất cả công việc.
+- active: lấy công việc chưa hoàn thành.
+- done: lấy công việc đã hoàn thành.
+- Chỉ tính hoàn thành khi done === true.
+- Status cần bỏ khoảng trắng hai đầu và không phân biệt hoa thường.
+- Nếu status không hợp lệ, null, là số hoặc không được truyền thì lấy tất cả.
+- Trả về mảng mới, giữ nguyên thứ tự và không thay đổi dữ liệu gốc.
+Chỉ sửa file src/filters.js, không sửa test, không cài thêm thư viện. Code đơn giản, dễ hiểu.
 
-Bây giờ hãy thực hiện phần A dựa trên đặc tả bài tập mà tôi đã cung cấp trước đó.
-
-Nhiệm vụ:
-- Hoàn thiện hàm `filterByStatus(tasks, status)` trong `src/filters.js`.
-- Tuân thủ đầy đủ các quy tắc nghiệp vụ của phần A.
-- Xử lý đầy đủ dữ liệu không hợp lệ.
-- Không thay đổi dữ liệu đầu vào.
-- Viết code đơn giản, dễ đọc, không comment dư thừa.
-
-Ràng buộc:
-- Chỉ được sửa `src/filters.js`.
-- Không sửa test.
-- Không cài thư viện.
-- Không sửa nhật ký.
-- Không thực hiện Git commit.
-- Không triển khai phần B, C, D.
-
-Sau khi hoàn thành:
-- Chạy npm test.
-- Báo cáo những thay đổi đã thực hiện.
-- Giải thích ngắn gọn logic xử lý.
-- Báo cáo kết quả kiểm thử thực tế.
-
-Dừng lại sau khi hoàn thành phần A.
+Sau khi làm xong, chạy npm test và báo cáo kết quả.
 ```
 
 ### Lượt 2
 
 ```text
-Tôi xác nhận cho phép bạn trực tiếp thực hiện các thao tác Terminal và Git cần thiết mà không cần hỏi lại từng lệnh.
+Hãy hoàn thiện hàm `countOverdueByAssignee(tasks, now)` trong file `src/report.js`.
 
-## 1. Xử lý Git và hoàn tất phần A
+Yêu cầu:
+- Thống kê số công việc quá hạn của từng người phụ trách.
+- Chỉ tính công việc chưa hoàn thành và có hạn trước ngày hiện tại của now theo giờ địa phương.
+- Công việc có hạn đúng ngày hôm nay chưa tính là quá hạn.
+- Chỉ coi công việc hoàn thành khi `done === true`.
+- Bỏ qua công việc không có due, due rỗng hoặc null.
+- Tên người phụ trách cần bỏ khoảng trắng hai đầu. Nếu không có tên hoặc tên rỗng thì ghi `Chưa giao`.
+- Nếu now không hợp lệ thì báo lỗi `Thời điểm không hợp lệ`.
+- Xử lý đúng ở các múi giờ khác nhau.
+- Không có việc quá hạn thì trả về object rỗng.
+- Không thay đổi dữ liệu gốc.
 
-- Làm việc tại thư mục `starter/todo-sprint`.
-- Sao lưu code phần A đã hoàn thành ra ngoài thư mục dự án.
-- Tìm mã nguồn starter gốc trong thư mục bài tập hoặc file nén ban đầu.
-- Nếu tìm được, khôi phục mã nguồn gốc và chạy npm test.
-- Khởi tạo Git với nhánh main.
-- Tạo commit khởi đầu từ mã nguồn gốc.
-- Khôi phục code phần A đã hoàn thành.
-- Chạy npm test, kiểm tra diff và cập nhật nhật ký.
-- Ghi trung thực rằng điểm lưu Git được khôi phục sau lần triển khai phần A đầu tiên.
-- Commit với tiêu đề `Phần A: Lọc công việc theo trạng thái`.
+Chỉ sửa file `src/report.js`, không sửa các file khác và không cài thêm thư viện.
 
-Nếu không tìm được starter gốc, hãy khởi tạo Git từ trạng thái hiện tại, ghi rõ sai lệch quy trình trong nhật ký và không giả mạo lịch sử commit.
-
-Cấu hình remote repository:
-
-`https://github.com/trithangggggggg/CNTT4_AIDD_Session02_VeNha.git`
-
-## 2. Tiếp tục phần B
-
-Sau khi xử lý xong Git:
-
-- Ghi nhận mã commit hiện tại.
-- Triển khai hàm `countOverdueByAssignee(tasks, now)` trong `src/report.js` theo toàn bộ yêu cầu nghiệp vụ đã cung cấp trước đó.
-- Chạy npm test.
-- Kiểm tra dữ liệu biên, múi giờ và tính bất biến của dữ liệu.
-- Kiểm tra git diff và phạm vi thay đổi.
-- Báo cáo kết quả và đề xuất quyết định để tôi duyệt.
-- Chuẩn bị nội dung nhật ký dựa trên bằng chứng thực tế.
-
-Sau khi tôi duyệt, cập nhật nhật ký và commit:
-
-`Phần B: Thống kê công việc quá hạn theo người phụ trách`
-
-## 3. Quyền hạn
-
-Tôi cho phép bạn:
-
-- Tự chạy các lệnh Terminal.
-- Khởi tạo Git.
-- Cấu hình remote.
-- Chỉnh sửa code trong phạm vi cho phép.
-- Chạy kiểm thử.
-- Cập nhật nhật ký trung thực.
-- Tạo các commit đã được yêu cầu.
-
-Không hỏi lại quyền thực hiện những thao tác trên.
-
-## 4. Ràng buộc
-
-- Không sửa test.
-- Không cài thêm thư viện.
-- Không sửa package.json.
-- Không giả mạo lịch sử Git hoặc nhật ký.
-- Không thực hiện phần C hoặc D.
-- Chưa push GitHub.
-
-Hãy thực thi trực tiếp các công việc trên, không chỉ đưa ra kế hoạch hoặc danh sách lệnh.
+Sau khi hoàn thành, chạy npm test và kiểm tra thêm trường hợp chuyển ngày ở các múi giờ khác nhau.
 ```
 
 ### Lượt 3
 
 ```text
-Tôi đồng ý quyết định Giữ phần B.
+Hãy hoàn thiện hàm `renameTask(list, id, newTitle)` trong file `src/tasks.js`.
 
-Hãy thực hiện trực tiếp các công việc sau:
+Yêu cầu:
+- Tìm công việc theo id và cập nhật tiêu đề mới.
+- Tiêu đề cần bỏ khoảng trắng hai đầu.
+- Trả về danh sách mới, giữ nguyên các thông tin khác và không thay đổi dữ liệu gốc.
+- Nếu tiêu đề không phải chuỗi hoặc rỗng sau khi trim thì báo lỗi `Tiêu đề phải là chuỗi khác rỗng`.
+- Nếu tiêu đề dài hơn 60 ký tự sau khi trim thì báo lỗi `Tiêu đề tối đa 60 ký tự`.
+- Nếu không tìm thấy id thì báo lỗi `Không có việc` kèm theo id, ví dụ `Không có việc T9`.
 
-1. Kiểm tra git diff lần cuối, xác nhận chỉ thay đổi src/report.js và không chỉnh sửa src/filters.js.
-2. Cập nhật nhat_ky.md bằng kết quả kiểm thử và bằng chứng thực tế.
-3. Cột Chế độ phải ghi đúng chế độ duyệt Agent đã sử dụng, không ghi AI-2 thay thế.
-4. Kiểm tra số lượt giao việc thực tế và chép nguyên văn yêu cầu đã gửi.
-5. Tạo commit với tiêu đề:
+Chỉ sửa hàm renameTask trong `src/tasks.js`, không thay đổi dữ liệu mẫu, không sửa test và không cài thêm thư viện.
 
-`Phần B: Thống kê công việc quá hạn theo người phụ trách`
-
-6. Kiểm tra git status, git log và npm test sau khi commit.
-7. Nếu phần B đã hoàn tất và working tree sạch, tiếp tục thực hiện phần C theo prompt phần C tôi đã cung cấp trước đó.
-8. Chạy kiểm thử, kiểm tra diff và báo cáo kết quả phần C để tôi duyệt.
-
-Bạn được phép tự chạy toàn bộ lệnh Terminal cần thiết, không cần hỏi lại quyền.
-
-Không sửa test, không triển khai phần D, không tạo bằng chứng giả và chưa push GitHub.
+Sau khi hoàn thành, chạy npm test và kiểm tra thêm các trường hợp tiêu đề rỗng, tiêu đề 60 và 61 ký tự, id không tồn tại.
 ```
