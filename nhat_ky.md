@@ -4,9 +4,9 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
-| 1 | A | Chưa có (khởi tạo Git sau khi làm Phần A) | Manual | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Hoàn thiện `filterByStatus` đúng quy tắc `done === true`, bất biến dữ liệu, pass 3/3 test phần A và kiểm thử biên. Sai lệch quy trình: triển khai trước khi `git init` và không tìm thấy starter gốc nên không có commit khởi đầu trước Phần A. |
-| 2 | B | 49e9ea8 | Auto | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Hoàn thiện `countOverdueByAssignee` dùng ngày địa phương từ `now`, xử lý `done === true`, chuẩn hóa `assignee` (`Chưa giao`), kiểm tra `now` hợp lệ, pass 2/2 test phần B và kiểm thử 3 múi giờ. |
-| 3 | C | 28db289 | Auto | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Hoàn thiện `renameTask` kiểm tra chuỗi/rỗng/tối đa 60 ký tự/tồn tại `id`, giữ nguyên các trường khác và bất biến dữ liệu, pass 3/3 test phần C và kiểm thử biên. |
+| 1 | A | Chưa có (khởi tạo Git sau phần A) | Manual | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Lọc đúng trạng thái, không thay đổi mảng gốc, đạt 3/3 test phần A. (Khởi tạo Git sau phần A do thiếu bản gốc.) |
+| 2 | B | 49e9ea8 | Auto | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Thống kê đúng việc quá hạn, xử lý ngày địa phương, đạt 2/2 test phần B. |
+| 3 | C | 28db289 | Auto | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Kiểm tra đúng tiêu đề và ID, không thay đổi dữ liệu gốc, đạt 3/3 test phần C. |
 
 ## Yêu cầu đã gửi
 
